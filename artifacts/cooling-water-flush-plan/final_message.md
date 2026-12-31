@@ -1,0 +1,32 @@
+I have completed the Process Cooling Water (PCW) cleaning, flushing, passivation, and turnover commissioning package for the Tull Creek Data Hall and delivered the verified archive to `/filesystem/final_batch4__mechanical_task5_pcw_flush_mop__blind/output/submission.zip`.
+
+### Deliverable Contents (`/filesystem/final_batch4__mechanical_task5_pcw_flush_mop__blind/output/submission.zip`)
+1. **`flush_plan.csv`** — Circuit-by-circuit and stage-by-stage (`HYDRO`, `INITIAL_FLUSH`, `CHEM_CLEAN`, `DRAIN_RINSE`, `PASSIVATE`, `HOLD`, `FINAL_FILL`) hydraulic, volumetric, water-source, cascade, discharge, and protection plan for all eight circuits (C1–C8), with zero placeholder values and exact cross-consistency against `schedule.csv`.
+2. **`chemistry_plan.csv`** — Dosing plan for pre-operational cleaners (`CL-100` / `CL-210`), polyacrylate dispersant (`PD-45`), polysilicate inhibitor (`PS-330`), and tolyltriazole copper inhibitor (`TA-90` on copper-wetted circuits C4–C7), with row-level whole-package rounding (`23 25 16 cl.3.10 e`) and exact `UFC 3-230-13` / `VD-06` citations.
+3. **`acceptance_matrix.csv`** — Gate-by-gate acceptance criteria (`RINSE`, `PASSIVATION`, `DISCHARGE`, `TURNOVER`) for all eight circuits meeting `Section 23 25 16 cl.1.5`, `UFC 3-230-13`, `SW-03 Rev B`, `40 CFR 403.5(b)`, and `VD-04`.
+4. **`schedule.csv`** — Activity-level resource-loaded schedule (`activity_id`, `predecessor_ids`, `start_h`, `finish_h`, `skid_id`, `crew_id`, `water_draw_gal`) respecting all precedence, cascade, skid-delivery (`SI-05`), utility-works (`SI-04`), softener (`SF-1`), concurrency, and milestone (`CX-01`) constraints.
+5. **`resources.json`** — Complete `skid_assignment`, `water_profile`, `discharge_profile`, `power_check`, `chemical_orders` (with `lead_days` and `order_by_day`), and `cost` breakdown (total programme cost and per-circuit apportionment per `Section 23 25 16 cl.3.10`).
+6. **`constraint_register.csv`** — 105 atomic requirement rows citing exclusively current, adopted project documents and standards (zero superseded, cancelled, or non-adopted citations).
+7. **`MOP.md`** — Method of Procedure and Design Basis, including the required `GOVERNING CONSTRAINT <circuit>: <family> (margin <value>)` declarations for C1–C8, full 5-family margin comparison, resolution of all 13 document conflicts/defects and rejected documents, contractor lump-sum mobilization exclusions (`23 25 16 cl.3.10 f`), execution narrative, and `29 CFR 1910.1200` / `VD-07` Hazard Communication safety program.
+
+---
+
+### Key Engineering Decisions & Results
+
+| Metric | Result | Basis & Compliance |
+|---|---:|---|
+| **Total Programme Cost** | **$49,066.95** | Skids `$9,540.00` (`FS-600-A`: 11 d, `FS-600-B`: 2 d, `FS-1200-A`: 5 d) + Crews `$18,860.00` (23 shifts) + Water `$4,989.82` (517.2k metered, 90.1k trucked) + Effluent `$8,615.13` (496.3k sewer, 26.5k haul) + Chemicals `$7,062.00` |
+| **Sanitary Sewer Total (`MH-14`)** | **496,284.1 gal** | `<= 500,000 gal` cap (`SW-03 Rev B` Sec. 2; margin **0.0074**), achieved via the full 7-link final-rinse cascade chain `C1 -> C5 -> C3 -> C4 -> C8 -> C2 -> C6 -> C7` (saving `38,265.6 gal` of makeup water and sewer effluent) |
+| **Mandatory Haul-Off** | **26,466.3 gal** | Spent `CHEM_CLEAN` solutions from `C4–C7` (`1.6–3.4 mg/L Cu > 1.0 mg/L` limit) and `C8` (`5.5 mg/L Zn > 1.0 mg/L` limit) hauled by vacuum tanker from Yard Pad (`SW-03 Rev B` Sec. 3, `VD-06 Note 3`, `RFI-031`) |
+| **Hydrostatic Testing** | **Test C3, C5, C6, C7** | `CX-02` lacks filed pressure charts `TR-0414, 0416, 0417, 0418`; per `01 91 13 cl.1.3` these 4 circuits are tested (`127.5 psig`, `2.0 h`, Day 0). `C1, C2, C4, C8` have valid signed charts (`TR-0412, 0413, 0415, 0419`) and are not retested (`23 21 16 cl.3.3`) |
+| **Treatment Program** | **Polysilicate-Azole (`PS-330` + `TA-90` on C4–C7)** | `SW-02` `Cl + SO4 = 505 + 355 = 860 mg/L > 800 ppm` eliminates `NB-700` (`UFC 3-230-13 cl.6-2.2.2`). `C6` (6061-T6 Al, `VD-04` pH `7.0–8.5`) and `C8` (hot-dip galvanized, `RFI-022`, `UFC 5-7.3.1/10-1.1` pH `<= 8.5`) require `CL-210` + `PS-330`. Unified `Polysilicate-Azole` across C1–C8 (`UFC cl.6-2.2.5`, governing over `Table 6-2` per `23 25 16 cl.3.5`) saves `$806` over `MO-500`, eliminates molybdenum sewer risk (`<= 0.5 mg/L`), and prevents loop pH incompatibility at turnover |
+| **Turnover & Softener `SF-1`** | **`RETAIN_AND_TOP_UP`** | Zero turnover effluent; staggered `SV-2` softened draws (`<= 5,160 gal/day <= 5,231.1 gal/day` `SF-1` daily capacity per `C-101` & `UFC 3-230-13 cl.3-2.5.1`) bring every circuit's final blended hardness below `250 mg/L as CaCO3` (`UFC Table 6-1`) |
+| **Milestones (`CX-01`)** | **All Met Early** | `TM-1` (Day 6 / 144 h): **8.0 h**; `TM-2` (Day 22 / 528 h): **242.7 h**; `TM-3` (Day 44 / 1056 h): **986.6 h**; `TM-4` (Day 47 / 1128 h): **987.8 h** (Day 41) |
+| **Governing Constraint (C1–C8)** | **`discharge_volume` (`0.0074`)** | With daily water balanced (`<= 87.4k / 92k`, margin `>= 0.0505`), head margins `>= 0.0318`, rinse conductivity margins `>= 0.0107`, and power margins `>= 0.2105`, the `500,000 gal` sewer authorization is the tightest constraint across all eight circuits |
+
+### Verification & Key Assumptions / Open Items
+- **Independent Verification:** An independent checker script (`/tmp/work/verify.py`) reading `output/submission.zip` and the raw project XLSX schedules confirmed **0 failures** across all schema, placeholder, closed-vocabulary, hydraulic (bisection Colebrook-White), equipment `dP_max`, rinse model, cascade, water balance, `SI-04`/`SI-05`, power, milestone, chemistry, register-hygiene, and total-cost (`$49,066.95` exact match) checks.
+- **Key Assumptions & Open Items Documented in `MOP.md`:**
+  - `UFC 3-230-13 Table 5-14` prints `"days"` instead of `"ppm"` in the Dosage column for Tolyltriazole (`10–20`) and Orthophosphate; interpreted as `ppm` consistent with `Table 5-11` and `cl.5-7.3.2.1`.
+  - Temporary `<= 50 micron` fine filtration (for cold-plate manifolds `CP-311/321/331`) and `<= 300 micron` filtration (for `CDU-301/302`), the hydrostatic test pump (`127.5 psig`), and the portable cascade holding tank (`>= 6,500 gal`) are included in Contractor lump-sum mobilization per `Section 23 25 16 cl.3.10 f`.
+  - Pre-mobilization chemical POs must be issued by Day -12 (`CL-210`), Day -10 (`CL-100`), Day -8 (`PS-330`), Day -7 (`PD-45`), and Day -1 (`TA-90`) to meet `VD-06` lead times.
